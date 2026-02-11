@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Be My Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Nunito:wght@400;700;900&family=Playfair+Display:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pink: #ff4d88;
+        --hot-pink: #ff1f6b;
+        --coral: #ff7a59;
+        --peach: #ffe0c7;
+        --mint: #b8f4e4;
+        --cream: #fff7ef;
+        --ink: #2a1832;
+        --shadow: rgba(42, 24, 50, 0.2);
+        --glow: rgba(255, 31, 107, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Nunito", "Trebuchet MS", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, #ffe5f1 0%, #fff7ef 35%, #c9f6ff 100%),
+          repeating-linear-gradient(
+            120deg,
+            rgba(255, 122, 89, 0.08) 0,
+            rgba(255, 122, 89, 0.08) 12px,
+            rgba(255, 255, 255, 0) 12px,
+            rgba(255, 255, 255, 0) 24px
+          );
+        overflow-x: hidden;
+      }
+
+      .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle at 10% 20%, rgba(255, 77, 136, 0.25) 0 18%, transparent 18%),
+          radial-gradient(circle at 80% 10%, rgba(255, 122, 89, 0.22) 0 16%, transparent 16%),
+          radial-gradient(circle at 30% 80%, rgba(255, 31, 107, 0.2) 0 14%, transparent 14%),
+          radial-gradient(circle at 90% 70%, rgba(184, 244, 228, 0.45) 0 20%, transparent 20%);
+        animation: float 16s ease-in-out infinite alternate;
+        z-index: 0;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-30px);
+        }
+      }
+
+      .petals {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .petal {
+        position: absolute;
+        top: -10vh;
+        width: 22px;
+        height: 16px;
+        background:
+          radial-gradient(circle at 30% 30%, #fff 0%, #ffe3ef 40%, #ff9ec4 70%, #ff6da5 100%);
+        border-radius: 70% 70% 60% 60%;
+        opacity: 0.8;
+        filter: drop-shadow(0 4px 6px rgba(255, 31, 107, 0.2));
+        animation:
+          fall var(--fall, 12s) linear infinite,
+          sway var(--sway, 4s) ease-in-out infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(-10vh) rotate(0deg);
+        }
+        100% {
+          transform: translateY(120vh) rotate(360deg);
+        }
+      }
+
+      @keyframes sway {
+        0% {
+          margin-left: 0;
+        }
+        50% {
+          margin-left: 30px;
+        }
+        100% {
+          margin-left: 0;
+        }
+      }
+
+      .container {
+        position: relative;
+        z-index: 2;
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 28px;
+        align-items: center;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+
+      .hero-card {
+        position: relative;
+      }
+
+      .candles {
+        position: absolute;
+        top: -22px;
+        right: 8px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+      }
+
+      .candle {
+        width: 16px;
+        height: 48px;
+        border-radius: 10px;
+        background: linear-gradient(180deg, #fff3c8 0%, #ffc4a3 100%);
+        box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.6);
+        position: relative;
+      }
+
+      .candle::before {
+        content: "";
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        width: 12px;
+        height: 18px;
+        transform: translateX(-50%);
+        background: radial-gradient(circle, #fff4a8 0%, #ffbd59 55%, rgba(255, 140, 60, 0.2) 70%);
+        border-radius: 60% 60% 60% 60%;
+        filter: drop-shadow(0 0 10px rgba(255, 173, 60, 0.8));
+        animation: flicker 1.2s ease-in-out infinite;
+      }
+
+      @keyframes flicker {
+        0%,
+        100% {
+          transform: translateX(-50%) scale(1);
+          opacity: 0.9;
+        }
+        50% {
+          transform: translateX(-50%) scale(0.9);
+          opacity: 0.7;
+        }
+      }
+
+      .title {
+        font-family: "Amatic SC", "Brush Script MT", cursive;
+        font-size: clamp(48px, 8vw, 96px);
+        margin: 0;
+        color: var(--hot-pink);
+        text-shadow: 4px 4px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      .subtitle {
+        font-size: clamp(18px, 2.6vw, 28px);
+        margin: 10px 0 24px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.78);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 18px 35px var(--shadow);
+        backdrop-filter: blur(6px);
+        border: 2px solid rgba(255, 77, 136, 0.2);
+      }
+
+      .letter {
+        margin-top: 24px;
+        padding: 22px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(255, 247, 239, 0.9), rgba(255, 230, 240, 0.9));
+        border: 1px dashed rgba(255, 31, 107, 0.35);
+        box-shadow: 0 12px 24px var(--glow);
+        font-family: "Playfair Display", "Times New Roman", serif;
+      }
+
+      .letter h3 {
+        margin: 0 0 8px;
+      }
+
+      .question {
+        font-size: clamp(24px, 4vw, 40px);
+        font-weight: 900;
+        margin: 0 0 18px;
+        color: var(--ink);
+      }
+
+      .actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 14px 28px;
+        font-size: 18px;
+        font-weight: 900;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .yes-btn {
+        background: linear-gradient(135deg, var(--hot-pink), var(--coral));
+        color: white;
+        box-shadow: 0 10px 20px rgba(255, 31, 107, 0.35);
+      }
+
+      .no-btn {
+        background: white;
+        color: var(--ink);
+        border: 2px dashed var(--hot-pink);
+      }
+
+      button:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 12px 24px rgba(42, 24, 50, 0.2);
+      }
+
+      .image-stack {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      }
+
+      .image-stack img {
+        width: 100%;
+        border-radius: 18px;
+        box-shadow: 0 12px 24px rgba(42, 24, 50, 0.2);
+        object-fit: cover;
+        border: 3px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .love-note {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: linear-gradient(120deg, rgba(255, 31, 107, 0.18), rgba(255, 122, 89, 0.18));
+        color: var(--ink);
+        font-weight: 700;
+        margin-bottom: 12px;
+        box-shadow: 0 8px 18px var(--glow);
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(34, 10, 22, 0.6);
+        backdrop-filter: blur(4px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 10;
+      }
+
+      .modal.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-card {
+        background: var(--cream);
+        padding: 28px;
+        border-radius: 24px;
+        max-width: 420px;
+        text-align: center;
+        box-shadow: 0 24px 45px rgba(0, 0, 0, 0.25);
+      }
+
+      .modal-card img {
+        width: min(240px, 70vw);
+        border-radius: 18px;
+        margin: 18px 0;
+      }
+
+      .modal-title {
+        font-size: 26px;
+        margin: 0 0 6px;
+      }
+
+      .final {
+        display: none;
+        margin-top: 36px;
+      }
+
+      .final.active {
+        display: block;
+      }
+
+      .final h2 {
+        font-family: "Playfair Display", "Times New Roman", serif;
+        font-size: clamp(28px, 5vw, 44px);
+        color: var(--hot-pink);
+        margin: 0 0 8px;
+      }
+
+      .final p {
+        font-size: 18px;
+        margin: 0 0 18px;
+      }
+
+      .reels {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .reels video {
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 12px 24px rgba(42, 24, 50, 0.2);
+      }
+
+      .memory-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        margin-top: 18px;
+      }
+
+      .memory-grid img {
+        width: 100%;
+        height: 220px;
+        border-radius: 18px;
+        object-fit: cover;
+        box-shadow: 0 12px 24px rgba(42, 24, 50, 0.2);
+      }
+
+      .nav-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+
+      .ghost-btn {
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--ink);
+        border: 2px solid rgba(255, 31, 107, 0.35);
+      }
+
+      @media (max-width: 600px) {
+        .actions {
+          flex-direction: column;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hearts"></div>
+    <div class="petals" aria-hidden="true">
+      <span class="petal" style="left: 8%; --fall: 14s; --sway: 5s;"></span>
+      <span class="petal" style="left: 18%; --fall: 11s; --sway: 4s; opacity: 0.65;"></span>
+      <span class="petal" style="left: 28%; --fall: 16s; --sway: 6s;"></span>
+      <span class="petal" style="left: 40%; --fall: 12s; --sway: 5s; opacity: 0.7;"></span>
+      <span class="petal" style="left: 52%; --fall: 18s; --sway: 7s;"></span>
+      <span class="petal" style="left: 64%; --fall: 13s; --sway: 5s; opacity: 0.6;"></span>
+      <span class="petal" style="left: 74%; --fall: 15s; --sway: 6s;"></span>
+      <span class="petal" style="left: 86%; --fall: 12s; --sway: 4s; opacity: 0.75;"></span>
+      <span class="petal" style="left: 96%; --fall: 17s; --sway: 6s;"></span>
+    </div>
+    <div class="container">
+      <section class="hero">
+        <div class="hero-card">
+          <div class="candles" aria-hidden="true">
+            <span class="candle"></span>
+            <span class="candle" style="height: 56px;"></span>
+            <span class="candle" style="height: 42px;"></span>
+          </div>
+          <div class="love-note">For my favorite person</div>
+          <h1 class="title">Happy Valentine's, my love!</h1>
+          <p class="subtitle">
+            I made you a tiny, colorful corner of the internet just for us. Answer honestly... but also
+            pick the cutest option.
+          </p>
+          <div class="letter">
+            <h3>My love letter</h3>
+            <p>
+              You're the best wife in the whole world. Every day with you feels like a celebration,
+              and I'm grateful for your smile, your kindness, and your beautiful heart.
+            </p>
+          </div>
+        </div>
+        <div class="image-stack">
+          <img src="images%20/hero_image.JPG" alt="Romantic moment" />
+          <img src="images%20/convince.jpg" alt="Cute memory" />
+        </div>
+      </section>
+
+      <section class="card" id="question-card">
+        <h2 class="question">Will you be my Valentine?</h2>
+        <div class="actions">
+          <button class="yes-btn" id="yes-btn">YES</button>
+          <button class="no-btn" id="no-btn">NO</button>
+        </div>
+      </section>
+
+      <section class="final" id="final-screen">
+        <div class="card">
+          <h2>Congratulations, you made the right decision!</h2>
+          <p>
+            You are wonderful and lucky to have the most handsome husband in your life. I'm the
+            luckiest too.
+          </p>
+          <div class="image-stack">
+            <img src="images%20/accepted.JPG" alt="We are the cutest" />
+            <img src="images%20/please.png" alt="Sweet heart" />
+            <img src="images%20/image1.jpg" alt="Our happiest memory" />
+          </div>
+          <h3 style="margin-top: 24px;">Beautiful memories & reels</h3>
+          <div class="memory-grid">
+            <img src="images%20/hero_image.JPG" alt="Sweet moment" />
+            <img src="images%20/convince.jpg" alt="Together forever" />
+            <img src="images%20/awwkitten.png" alt="Cuteness overload" />
+          </div>
+          <div class="reels">
+            <video src="images%20/reel1.MOV" controls loop></video>
+            <video src="images%20/reel2.MOV" controls loop></video>
+            <video src="images%20/reel3.MOV" controls loop></video>
+          </div>
+          <div class="nav-actions">
+            <button class="ghost-btn" id="home-btn">Home</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal" id="no-modal">
+      <div class="modal-card">
+        <p class="modal-title" id="no-message">Why? Please accept!</p>
+        <img src="images%20/sad.png" alt="Sad kitten" />
+        <div class="actions" style="justify-content: center;">
+          <button class="yes-btn" id="modal-yes">YES</button>
+          <button class="no-btn" id="modal-no">NO</button>
+          <button class="ghost-btn" id="modal-back">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const noMessages = [
+        "Why? Please accept!",
+        "Please accept... look, I'm sad.",
+        "Are you sure? My heart is melting.",
+        "Come on, say yes? I'll get you snacks.",
+        "Last chance... say yes and I'll smile forever!",
+      ];
+
+      const yesButtons = [document.getElementById("yes-btn"), document.getElementById("modal-yes")];
+      const noButtons = [document.getElementById("no-btn"), document.getElementById("modal-no")];
+      const modal = document.getElementById("no-modal");
+      const noMessage = document.getElementById("no-message");
+      const finalScreen = document.getElementById("final-screen");
+      const questionCard = document.getElementById("question-card");
+      const homeBtn = document.getElementById("home-btn");
+      const modalBack = document.getElementById("modal-back");
+
+      let noCount = 0;
+
+      function showFinal() {
+        modal.classList.remove("active");
+        questionCard.style.display = "none";
+        finalScreen.classList.add("active");
+        window.scrollTo({ top: finalScreen.offsetTop - 20, behavior: "smooth" });
+      }
+
+      function goHome() {
+        finalScreen.classList.remove("active");
+        questionCard.style.display = "block";
+        modal.classList.remove("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showNoModal() {
+        const message = noMessages[Math.min(noCount, noMessages.length - 1)];
+        noMessage.textContent = message;
+        modal.classList.add("active");
+        noCount += 1;
+      }
+
+      yesButtons.forEach((button) => button.addEventListener("click", showFinal));
+      noButtons.forEach((button) => button.addEventListener("click", showNoModal));
+      if (homeBtn) {
+        homeBtn.addEventListener("click", goHome);
+      }
+      if (modalBack) {
+        modalBack.addEventListener("click", () => modal.classList.remove("active"));
+      }
+    </script>
+  </body>
+</html>
